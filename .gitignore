@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# local tooling and research (not part of the published site)
+.npm-cache/
+.research/
+*.log
+*.tsbuildinfo
+aditya-portfolio-build-prompt.md
+
+# environment files
+.env*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

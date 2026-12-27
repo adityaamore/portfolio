@@ -1,0 +1,709 @@
+{
+  "generatedAt": "2026-12-27T17:11:21.325Z",
+  "source": "http://127.0.0.1:4173/",
+  "build": {
+    "framework": "Next.js 16.5.3 static export",
+    "directory": "out/",
+    "command": "npm run check",
+    "generatedAt": "2026-12-27T17:09:52.912Z"
+  },
+  "captureSettings": {
+    "browser": "Google Chrome (headless) driven by Playwright Core",
+    "colorScheme": "light",
+    "reducedMotion": "reduce",
+    "deviceScaleFactor": 1,
+    "fullPage": false,
+    "viewportOnly": true
+  },
+  "method": "Viewport screenshots of the built static export, captured after the production build. Each route was checked for HTTP status, title, h1, active navigation, loaded local fonts, in-viewport images, console errors and horizontal overflow. These checks are programmatic; the manifest makes no pixel-level visual judgement.",
+  "pass": true,
+  "issues": [],
+  "entries": [
+    {
+      "file": "docs/screenshots/home-desktop.png",
+      "route": "/",
+      "requestedUrl": "http://127.0.0.1:4173/",
+      "label": "Home — desktop",
+      "description": "Home at 1440 × 900: the off-white typographic page, the right-aligned lowercase navigation rail and italic serif accents, the “Aditya More” heading, and the three verified paragraphs on his studies, YatraSetu and Summer 2027 availability.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 72848,
+      "sha256": "a2177849867b5ac00d8738a1ddbc02ec73cd7a0e9005b9bf96540fad5713b3b5",
+      "state": {
+        "httpStatus": 200,
+        "path": "/",
+        "title": "Aditya More — Computer Engineering student & builder",
+        "h1": "Aditya More",
+        "h1VisibleBox": {
+          "width": 616,
+          "height": 28,
+          "clip": "none"
+        },
+        "activeNav": "About",
+        "activeNavHref": "/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "bodyScrollWidth": 1440,
+        "bodyHeight": 448,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "16px",
+        "bodyLineHeight": "28px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "16px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2"
+        ],
+        "images": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    },
+    {
+      "file": "docs/screenshots/home-mobile.png",
+      "route": "/",
+      "requestedUrl": "http://127.0.0.1:4173/",
+      "label": "Home — mobile",
+      "description": "Home at 390 × 844: the inline top navigation and the same three verified paragraphs in a single stacked reading column.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "height": 844,
+      "bytes": 49072,
+      "sha256": "bf50b65fbeac32046ab2dd884339535a94de0e2aa994fb8b20d0d5927d989da3",
+      "state": {
+        "httpStatus": 200,
+        "path": "/",
+        "title": "Aditya More — Computer Engineering student & builder",
+        "h1": "Aditya More",
+        "h1VisibleBox": {
+          "width": 342,
+          "height": 24,
+          "clip": "none"
+        },
+        "activeNav": "About",
+        "activeNavHref": "/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 390,
+        "documentScrollHeight": 844,
+        "bodyScrollWidth": 390,
+        "bodyHeight": 564,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "14px",
+        "bodyLineHeight": "24px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "14px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2"
+        ],
+        "images": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    },
+    {
+      "file": "docs/screenshots/work-desktop.png",
+      "route": "/work/",
+      "requestedUrl": "http://127.0.0.1:4173/work/",
+      "label": "Projects — desktop",
+      "description": "The work index at 1440 × 900: heading “Projects”, the YatraSetu — TripRescue entry and the scope and team-role notes, followed by the demo, walkthrough and case-study links.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 113064,
+      "sha256": "066164b7de4e5ffe53b34f10a5b983d2408022d71aa42a4c9171c4b26ebd772e",
+      "state": {
+        "httpStatus": 200,
+        "path": "/work/",
+        "title": "Projects · Aditya More",
+        "h1": "Projects",
+        "h1VisibleBox": {
+          "width": 616,
+          "height": 28,
+          "clip": "none"
+        },
+        "activeNav": "Work",
+        "activeNavHref": "/work/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "bodyScrollWidth": 1440,
+        "bodyHeight": 756,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "16px",
+        "bodyLineHeight": "28px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "16px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2",
+          "/fonts/shud/inter-ext.woff2"
+        ],
+        "images": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    },
+    {
+      "file": "docs/screenshots/yatrasetu-desktop.png",
+      "route": "/work/yatrasetu/",
+      "requestedUrl": "http://127.0.0.1:4173/work/yatrasetu/",
+      "label": "YatraSetu case study — desktop",
+      "description": "The YatraSetu — TripRescue case study at 1440 × 900: the case-study opening and the start of “A trip is a chain”, shown in the same quiet reading column.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 137662,
+      "sha256": "e9604d67497e3a1c0d16c8649e43ffb955a36f9d1b4ec1c2d2a374e3a88a346e",
+      "state": {
+        "httpStatus": 200,
+        "path": "/work/yatrasetu/",
+        "title": "YatraSetu — TripRescue · Aditya More",
+        "h1": "YatraSetu — TripRescue",
+        "h1VisibleBox": {
+          "width": 616,
+          "height": 28,
+          "clip": "none"
+        },
+        "activeNav": "Work",
+        "activeNavHref": "/work/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 4572,
+        "bodyScrollWidth": 1440,
+        "bodyHeight": 4572.3,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "16px",
+        "bodyLineHeight": "28px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "16px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2",
+          "/fonts/shud/inter-ext.woff2"
+        ],
+        "images": [
+          {
+            "src": "/projects/dashboard.webp",
+            "alt": "Screenshot of the YatraSetu trip dashboard for a European Journey, showing the itinerary timeline, five connected bookings and the trip controls.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": true
+          },
+          {
+            "src": "/projects/impact.webp",
+            "alt": "Screenshot of YatraSetu impact analysis after a three-hour flight delay, showing the flight delayed, the airport transfer likely missed, and the hotel, activity and train unaffected.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/recovery.webp",
+            "alt": "Screenshot of YatraSetu recovery options: three plans labelled Recommended, Lowest cost and Fastest, each with bookings to keep or change and its cost and time trade-offs.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/plan.webp",
+            "alt": "Screenshot of the YatraSetu plan review for the Recommended plan, comparing affected bookings before and after with added cost and time impact.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/updated.webp",
+            "alt": "Screenshot of the YatraSetu updated itinerary, showing the trip recovered with the airport transfer and hotel updated and the flight, Eiffel Tower tour and train confirmed.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          }
+        ],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    },
+    {
+      "file": "docs/screenshots/yatrasetu-mobile.png",
+      "route": "/work/yatrasetu/",
+      "requestedUrl": "http://127.0.0.1:4173/work/yatrasetu/",
+      "label": "YatraSetu case study — mobile",
+      "description": "The YatraSetu — TripRescue case study at 390 × 844: inline navigation and the mobile version of the case-study opening.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "height": 844,
+      "bytes": 69948,
+      "sha256": "ffeb32ac9d5fe2a0e4a86e48caecf46c648be5a3869fcf3634f4b17225fb5e59",
+      "state": {
+        "httpStatus": 200,
+        "path": "/work/yatrasetu/",
+        "title": "YatraSetu — TripRescue · Aditya More",
+        "h1": "YatraSetu — TripRescue",
+        "h1VisibleBox": {
+          "width": 342,
+          "height": 24,
+          "clip": "none"
+        },
+        "activeNav": "Work",
+        "activeNavHref": "/work/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 390,
+        "documentScrollHeight": 3958,
+        "bodyScrollWidth": 390,
+        "bodyHeight": 3958,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "14px",
+        "bodyLineHeight": "24px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "14px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2",
+          "/fonts/shud/inter-ext.woff2"
+        ],
+        "images": [
+          {
+            "src": "/projects/dashboard.webp",
+            "alt": "Screenshot of the YatraSetu trip dashboard for a European Journey, showing the itinerary timeline, five connected bookings and the trip controls.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": true
+          },
+          {
+            "src": "/projects/impact.webp",
+            "alt": "Screenshot of YatraSetu impact analysis after a three-hour flight delay, showing the flight delayed, the airport transfer likely missed, and the hotel, activity and train unaffected.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/recovery.webp",
+            "alt": "Screenshot of YatraSetu recovery options: three plans labelled Recommended, Lowest cost and Fastest, each with bookings to keep or change and its cost and time trade-offs.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/plan.webp",
+            "alt": "Screenshot of the YatraSetu plan review for the Recommended plan, comparing affected bookings before and after with added cost and time impact.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          },
+          {
+            "src": "/projects/updated.webp",
+            "alt": "Screenshot of the YatraSetu updated itinerary, showing the trip recovered with the airport transfer and hotel updated and the flight, Eiffel Tower tour and train confirmed.",
+            "complete": true,
+            "naturalWidth": 1344,
+            "naturalHeight": 944,
+            "inViewport": false
+          }
+        ],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    },
+    {
+      "file": "docs/screenshots/credentials-desktop.png",
+      "route": "/credentials/",
+      "requestedUrl": "http://127.0.0.1:4173/credentials/",
+      "label": "Credentials — desktop",
+      "description": "Credentials at 1440 × 900: the eight listed entries with dot leaders and their types, followed by “Programme details” with the four IICT Phase-1 titles as listed — not a completion claim.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 82209,
+      "sha256": "5e5f255d9b3c3d97739c3fa5899004bc277cd2d48d76f8bf15e9b4fb86d0be3d",
+      "state": {
+        "httpStatus": 200,
+        "path": "/credentials/",
+        "title": "Credentials · Aditya More",
+        "h1": "Credentials",
+        "h1VisibleBox": {
+          "width": 1,
+          "height": 1,
+          "clip": "none"
+        },
+        "activeNav": "Credentials",
+        "activeNavHref": "/credentials/",
+        "activeNavTextTransform": "lowercase",
+        "navAriaLabel": "Primary",
+        "scrollY": 0,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "bodyScrollWidth": 1440,
+        "bodyHeight": 616,
+        "horizontalOverflow": false,
+        "background": "rgb(252, 252, 252)",
+        "bodyColor": "rgb(74, 81, 91)",
+        "bodyFontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "bodyFontSize": "16px",
+        "bodyLineHeight": "28px",
+        "bodyFontVariationSettings": "\"opsz\" 32, \"wght\" 440",
+        "h1Color": "rgb(59, 65, 73)",
+        "h1FontWeight": "600",
+        "h1FontFamily": "sansCore, sansExt, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "navFontFamily": "Kyoto, serifCore, serifExt, Baskerville, Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "navFontStyle": "italic",
+        "navFontSize": "16px",
+        "themeColor": "#fcfcfc",
+        "reducedMotion": true,
+        "fontsReady": true,
+        "fontFaces": [
+          {
+            "family": "Kyoto",
+            "style": "normal",
+            "weight": "400",
+            "status": "unloaded"
+          },
+          {
+            "family": "Kyoto",
+            "style": "italic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "sansCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "sansExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "monoCore",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          },
+          {
+            "family": "monoExt",
+            "style": "normal",
+            "weight": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "fontResources": [
+          "/fonts/shud/inter-core.woff2",
+          "/fonts/shud/iosevka-core.woff2",
+          "/fonts/shud/kyoto-italic-core.woff2",
+          "/fonts/shud/inter-ext.woff2"
+        ],
+        "images": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": [],
+        "badResponses": [],
+        "programmaticChecksPassed": true
+      }
+    }
+  ]
+}
