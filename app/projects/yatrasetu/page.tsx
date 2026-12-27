@@ -6,9 +6,9 @@ import { plates, site, stackItems, type Plate } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'YatraSetu — TripRescue',
+  title: 'YatraSetu',
   description:
-    'Case study of YatraSetu — TripRescue, a travel disruption recovery prototype built with Team CodeHunters and HackCelestial 3.0 Finalist.',
+    'Case study of YatraSetu, a travel disruption recovery prototype built with Team CodeHunters and HackCelestial 3.0 Finalist.',
   path: '/projects/yatrasetu/',
 });
 
@@ -39,7 +39,7 @@ export default function YatraSetuPage() {
 
   return (
     <>
-      <h1>YatraSetu — TripRescue</h1>
+      <h1>YatraSetu</h1>
 
       <p>
         <em>

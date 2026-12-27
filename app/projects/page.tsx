@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description:
-    'Featured project by Aditya More: YatraSetu — TripRescue, a travel disruption recovery prototype and HackCelestial 3.0 Finalist.',
+    'Featured project by Aditya More: YatraSetu, a travel disruption recovery prototype and HackCelestial 3.0 Finalist.',
   path: '/projects/',
 });
 
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
         <TransitionLink
           className="prose-link"
           href="/projects/yatrasetu/"
-          title="YatraSetu — TripRescue"
+          title="YatraSetu"
         >
           <span className="project-wordmark">
             <svg
@@ -45,7 +45,6 @@ export default function ProjectsPage() {
               <circle cx="14" cy="12" r="1.5" fill="currentColor" stroke="none" />
             </svg>
             <span>YatraSetu</span>
-            <span className="project-wordmark-sub">— TripRescue</span>
           </span>
         </TransitionLink>
       </HeadingAnchor>
