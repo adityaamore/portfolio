@@ -1,8 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SiteLogo from '@/components/SiteLogo';
-import TransitionLink from '@/components/TransitionLink';
 
 const items = [
   { label: 'About', href: '/' },
@@ -12,15 +12,13 @@ const items = [
   { label: 'Guestbook', href: '/guestbook/' },
 ] as const;
 
-function isActive(current: string, href: string) {
+const isActive = (current: string, href: string) => {
   const target = href.replace(/\/+$/, '') || '/';
-  if (target === '/') return current === '/' || current === '/about';
-  return current === target || current.startsWith(`${target}/`);
-}
+  return target === '/' ? current === '/' || current === '/about' : current === target || current.startsWith(`${target}/`);
+};
 
 export default function SiteNav() {
-  const pathname = usePathname() ?? '/';
-  const current = pathname.replace(/\/+$/, '') || '/';
+  const current = (usePathname() ?? '/').replace(/\/+$/, '') || '/';
 
   return (
     <nav className="site-nav" aria-label="Primary">
@@ -29,21 +27,11 @@ export default function SiteNav() {
         <ul className="nav-list">
           {items.map((item) => {
             const active = isActive(current, item.href);
-
             return (
-              <li
-                key={item.href}
-                className={active ? 'nav-item nav-item--active' : 'nav-item'}
-                dir="rtl"
-              >
-                <TransitionLink
-                  className="nav-link"
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  draggable={false}
-                >
+              <li key={item.href} className={active ? 'nav-item nav-item--active' : 'nav-item'} dir="rtl">
+                <Link className="nav-link" href={item.href} prefetch={false} aria-current={active ? 'page' : undefined} draggable={false}>
                   {item.label}
-                </TransitionLink>
+                </Link>
               </li>
             );
           })}

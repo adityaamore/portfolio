@@ -1,28 +1,15 @@
-import TransitionLink from '@/components/TransitionLink';
+import Link from 'next/link';
 
 export default function NotFound() {
   return (
     <>
       <h1>Not Found</h1>
-
       <p>
         This page does not exist. Try{' '}
-        <TransitionLink className="prose-link" href="/projects/">
-          projects
-        </TransitionLink>
-        ,{' '}
-        <TransitionLink className="prose-link" href="/timeline/">
-          timeline
-        </TransitionLink>
-        ,{' '}
-        <TransitionLink className="prose-link" href="/contact/">
-          contact
-        </TransitionLink>{' '}
-        or{' '}
-        <TransitionLink className="prose-link" href="/guestbook/">
-          guestbook
-        </TransitionLink>
-        .
+        <Link className="prose-link" href="/projects/" prefetch={false}>projects</Link>,{' '}
+        <Link className="prose-link" href="/timeline/" prefetch={false}>timeline</Link>,{' '}
+        <Link className="prose-link" href="/contact/" prefetch={false}>contact</Link> or{' '}
+        <Link className="prose-link" href="/guestbook/" prefetch={false}>guestbook</Link>.
       </p>
     </>
   );

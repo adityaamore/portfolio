@@ -2,223 +2,110 @@
 
 import { useState, useSyncExternalStore, type FormEvent } from 'react';
 
-type GuestbookEntry = {
-  id: string;
-  name: string;
-  message: string;
-  createdAt: string;
-};
+type Entry = { id: string; name: string; message: string; createdAt: string };
 
-const STORAGE_KEY = 'aditya_guestbook_entries';
-const CHANGE_EVENT = 'aditya-guestbook-change';
-const EMPTY_ENTRIES: GuestbookEntry[] = [];
+const KEY = 'aditya_guestbook_entries';
+const EVT = 'guestbook-change';
+const EMPTY: Entry[] = [];
+let lastRaw: string | null = null;
+let lastParsed: Entry[] = EMPTY;
 
-let cachedRaw: string | null = null;
-let cachedParsed: GuestbookEntry[] = EMPTY_ENTRIES;
-
-function readEntries(): GuestbookEntry[] {
+function readEntries(): Entry[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedParsed;
-    cachedRaw = raw;
-    if (!raw) {
-      cachedParsed = EMPTY_ENTRIES;
-      return cachedParsed;
-    }
-    const parsed = JSON.parse(raw) as unknown;
-    cachedParsed = Array.isArray(parsed)
-      ? parsed.filter(
-          (item): item is GuestbookEntry =>
-            typeof item === 'object' &&
-            item !== null &&
-            typeof (item as GuestbookEntry).id === 'string' &&
-            typeof (item as GuestbookEntry).message === 'string' &&
-            typeof (item as GuestbookEntry).createdAt === 'string',
-        )
-      : EMPTY_ENTRIES;
-    return cachedParsed;
+    const raw = window.localStorage.getItem(KEY);
+    if (raw === lastRaw) return lastParsed;
+    lastRaw = raw;
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    lastParsed = Array.isArray(parsed)
+      ? parsed.filter((x): x is Entry => x && typeof x.id === 'string' && typeof x.message === 'string' && typeof x.createdAt === 'string')
+      : EMPTY;
+    return lastParsed;
   } catch {
-    return EMPTY_ENTRIES;
+    return EMPTY;
   }
 }
 
-function subscribeEntries(onChange: () => void) {
-  function onStorage(e: StorageEvent) {
-    if (e.key === null || e.key === STORAGE_KEY) onChange();
-  }
-  window.addEventListener('storage', onStorage);
-  window.addEventListener(CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener('storage', onStorage);
-    window.removeEventListener(CHANGE_EVENT, onChange);
-  };
-}
-
-function getServerEntries(): GuestbookEntry[] {
-  return EMPTY_ENTRIES;
-}
-
-function writeEntries(next: GuestbookEntry[]) {
+function saveEntries(next: Entry[]) {
   try {
     const raw = JSON.stringify(next);
-    cachedRaw = raw;
-    cachedParsed = next;
-    window.localStorage.setItem(STORAGE_KEY, raw);
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    lastRaw = raw;
+    lastParsed = next;
+    window.localStorage.setItem(KEY, raw);
+    window.dispatchEvent(new Event(EVT));
   } catch {
-    // Ignore storage quota errors
+    // ignore quota/private-mode errors
   }
 }
 
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}.${m}.${d}`;
+function subscribe(cb: () => void) {
+  const onStorage = (e: StorageEvent) => { if (e.key === null || e.key === KEY) cb(); };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(EVT, cb);
+  return () => { window.removeEventListener('storage', onStorage); window.removeEventListener(EVT, cb); };
 }
 
+const fmtDate = (iso: string) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+};
+
 export default function Guestbook() {
-  const entries = useSyncExternalStore(
-    subscribeEntries,
-    readEntries,
-    getServerEntries,
-  );
+  const entries = useSyncExternalStore(subscribe, readEntries, () => EMPTY);
   const [message, setMessage] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState('Saved locally in this browser.');
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (website.trim()) return;
-
-    const cleanMessage = message.trim();
-    if (!cleanMessage) {
-      setStatus('Write a short message first.');
-      return;
-    }
-
-    const entry: GuestbookEntry = {
-      id: `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-      name: name.trim(),
-      message: cleanMessage,
-      createdAt: new Date().toISOString(),
-    };
-
-    writeEntries([entry, ...entries]);
+    const text = message.trim();
+    if (!text) return setStatus('Write a short note first.');
+    saveEntries([{ id: `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`, name: name.trim(), message: text, createdAt: new Date().toISOString() }, ...entries]);
     setMessage('');
     setName('');
     setEmail('');
     setStatus('Thanks for leaving a note.');
   }
 
-  function handleRemove(id: string) {
-    writeEntries(entries.filter((item) => item.id !== id));
-    setStatus('Note removed.');
-  }
-
   return (
     <>
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <label className="sr-only" htmlFor="guestbook-message">
-          Message
-        </label>
+      <form className="gb-form" onSubmit={onSubmit}>
+        <label className="sr-only" htmlFor="gb-msg">Message</label>
         <textarea
-          id="guestbook-message"
-          name="message"
+          id="gb-msg"
           required
           maxLength={500}
           rows={3}
-          placeholder="Leave a message…"
-          className="contact-textarea"
+          placeholder="Leave a message..."
+          className="gb-textarea"
           value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-            if (status !== 'Saved locally in this browser.') {
-              setStatus('Saved locally in this browser.');
-            }
-          }}
+          onChange={(e) => { setMessage(e.target.value); setStatus('Saved locally in this browser.'); }}
         />
-
-        <div className="contact-row">
-          <label className="sr-only" htmlFor="guestbook-name">
-            Name
-          </label>
-          <input
-            id="guestbook-name"
-            name="name"
-            maxLength={60}
-            autoComplete="name"
-            placeholder="Name (optional)"
-            className="contact-input"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <label className="sr-only" htmlFor="guestbook-email">
-            Email
-          </label>
-          <input
-            id="guestbook-email"
-            name="email"
-            type="email"
-            maxLength={254}
-            autoComplete="email"
-            placeholder="Email (optional, private)"
-            className="contact-input"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+        <div className="gb-row">
+          <label className="sr-only" htmlFor="gb-name">Name</label>
+          <input id="gb-name" maxLength={60} autoComplete="name" placeholder="Name (optional)" className="gb-input" value={name} onChange={(e) => setName(e.target.value)} />
+          <label className="sr-only" htmlFor="gb-email">Email</label>
+          <input id="gb-email" type="email" maxLength={254} autoComplete="email" placeholder="Email (optional, private)" className="gb-input" value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
-
-        <input
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="sr-only"
-          name="website"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-        />
-
-        <div className="contact-footer">
-          <p aria-live="polite" className="contact-status">
-            {status}
-          </p>
-          <div className="contact-actions">
-            <button
-              type="submit"
-              className="contact-button"
-              disabled={!message.trim()}
-            >
-              Send
-            </button>
-          </div>
+        <div className="gb-footer">
+          <p aria-live="polite" className="gb-status">{status}</p>
+          <button type="submit" className="gb-btn" disabled={!message.trim()}>Send</button>
         </div>
       </form>
 
       {entries.length === 0 ? (
-        <p className="guestbook-empty">No notes yet.</p>
+        <p className="item-meta">No notes yet.</p>
       ) : (
-        <ul className="guestbook-list">
+        <ul className="plain-list">
           {entries.map((entry) => (
-            <li key={entry.id} className="guestbook-item">
-              <p className="guestbook-message">{entry.message}</p>
-              <p className="guestbook-meta">
-                {entry.name ? <span>{entry.name}, </span> : null}
-                <time dateTime={entry.createdAt} className="guestbook-date">
-                  {formatDate(entry.createdAt)}
-                </time>
-                <button
-                  type="button"
-                  className="guestbook-remove"
-                  onClick={() => handleRemove(entry.id)}
-                  aria-label="Remove note"
-                >
-                  remove
-                </button>
+            <li key={entry.id} className="gb-item">
+              <p className="item-value">{entry.message}</p>
+              <p className="item-meta">
+                {entry.name ? `${entry.name}, ` : ''}
+                <time dateTime={entry.createdAt} className="item-date">{fmtDate(entry.createdAt)}</time>
+                <button type="button" className="gb-remove" onClick={() => { saveEntries(entries.filter((x) => x.id !== entry.id)); setStatus('Note removed.'); }}>remove</button>
               </p>
             </li>
           ))}

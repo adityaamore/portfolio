@@ -1,14 +1,12 @@
-# Aditya More Portfolio
+# My Portfolio
 
-A minimal typographic portfolio for Aditya More, a second-year Computer Engineering student at Amrutvahini College of Engineering (Autonomous) in Sangamner, Maharashtra.
-
-Built as a static Next.js export (`output: 'export'`). Source code is on GitHub at [adityaamore/portfolio](https://github.com/adityaamore/portfolio), ready to deploy on Vercel.
+I am Aditya More, a second-year Computer Engineering student at Amrutvahini College of Engineering (Autonomous) in Sangamner, Maharashtra. This is my personal portfolio, built as a static Next.js export and pushed to [adityaamore/portfolio](https://github.com/adityaamore/portfolio).
 
 ![Home at desktop width](docs/screenshots/home-desktop.png)
 
 ## Run locally
 
-Requires Node.js 20.9 or newer and npm.
+Needs Node.js 20.9+ and npm.
 
 ```bash
 npm install
@@ -16,75 +14,46 @@ npm run check
 npm start
 ```
 
-`npm run check` runs TypeScript (`tsc --noEmit`), ESLint, and the Next.js production build. Output goes to `out/`.
+`npm run check` runs TypeScript, ESLint, and the Next.js static export into `out/`. `npm start` serves `out/` at `http://127.0.0.1:4173/`. Override the port with `PORT=5000 npm start` (or `$env:PORT = '5000'; npm start` on PowerShell).
 
-`npm start` launches `scripts/preview.mjs` and serves `out/` at `http://127.0.0.1:4173/`. To pick another port:
+## Pages
 
-```powershell
-$env:PORT = '5000'
-npm start
-```
+| Route | What is here |
+| --- | --- |
+| `/` | Short intro, what I work on, Summer 2027 internship status, and links. |
+| `/projects/` | YatraSetu summary, live demo, walkthrough video, and my stack. |
+| `/projects/yatrasetu/` | Full write-up of how YatraSetu models delays, plans, and state. |
+| `/timeline/` | HackCelestial 3.0 Finalist (`2026.09.27`), linking to the YatraSetu write-up. |
+| `/contact/` | Availability, email, and LinkedIn. |
+| `/guestbook/` | A small note box backed by browser `localStorage` (no backend yet). |
+| `/about/` | Longer bio, quick facts, and skills grouped by area. |
 
-```bash
-PORT=5000 npm start
-```
+## Stack and design
 
-## Routes
+- Next.js App Router (`output: 'export'`, `trailingSlash: true`) with React and TypeScript.
+- Plain handcrafted CSS in `app/globals.css`, with no UI or animation libraries.
+- Self-hosted Kyoto, Inter, and Iosevka WOFF2 fonts in `public/fonts/shud/` (12 files total, no external font CDN or analytics).
+- Inspired by the minimal, type-led layout of `shud.in`: `#fcfcfc` paper, a `1px` vertical rule, a sticky right-aligned lowercase nav rail with my monochrome `AM` monogram, dot-leader rows, framed plates, margin sidenotes, and a soft blur-in reveal on route changes.
 
-| Route | Page | What is inside |
-| --- | --- | --- |
-| `/` | About | Short intro, focus areas, target internship window, and site links. |
-| `/projects/` | Projects | YatraSetu summary, links to the demo and walkthrough, and skill groups. |
-| `/projects/yatrasetu/` | YatraSetu | Case study covering the booking chain, delay math, three recovery plans, persistence, limits, and stack. |
-| `/timeline/` | Timeline | HackCelestial 3.0 Finalist entry linking directly to the YatraSetu case study. |
-| `/contact/` | Contact | Summer 2027 availability, email, and LinkedIn. |
-| `/guestbook/` | Guestbook | Visitor note form and message list saved in browser `localStorage` (no backend yet). |
-| `/about/` | About | Longer profile, quick facts, and skills grouped by area. |
+## Deploy
 
-Every route has its own title, description, canonical URL, Open Graph tags, and Twitter card metadata. The build also generates `404.html`, `robots.txt`, `sitemap.xml`, `icon.svg`, and `og.png`.
-
-## Design notes
-
-The layout follows a quiet, type-led grammar inspired by `shud.in`:
-
-- Off-white `#fcfcfc` background, slate-grey ink scale, and one `1px` vertical hairline divider that flips horizontal below `420px`.
-- Sticky right-aligned lowercase nav rail (`about`, `projects`, `timeline`, `contact`, `guestbook`) with a minimal monochrome `AM` monogram above it.
-- Self-hosted fonts in `public/fonts/shud/` (12 WOFF2 files: Kyoto regular, italic, bold, and bold-italic in core and extended subsets; Inter core and extended; Iosevka core and extended). No external font CDN or analytics requests.
-- Mount-only opacity and blur enter animation (`0.52s`) with instant native Next.js routing so pages never stall blank on rapid clicks or browser Back/Forward.
-- Dot-leader index rows, hover-revealed `#` section anchors, `.framed` screenshot plates, and right-margin sidenotes floating beside the reading column on wide screens (`>= 1220px`).
-
-All styling is plain handcrafted CSS in `app/globals.css`, with no UI or animation libraries.
-
-## About YatraSetu
-
-YatraSetu is a travel disruption recovery prototype built with Team CodeHunters and a HackCelestial 3.0 Finalist. It models a Mumbai to Paris to Amsterdam trip with five connected bookings and lets you simulate a delay, inspect downstream misses, and compare three fixed recovery plans (Recommended, Lowest cost, Fastest). The engine runs client-side in deterministic TypeScript and saves state in `localStorage`. There is no backend, database, LLM, live airline API, booking flow, or payment integration.
-
-## Configuration
-
-Canonical, Open Graph, and sitemap URLs read `NEXT_PUBLIC_SITE_URL` at build time and default to `http://localhost:4173`. Set your real domain before building for production:
+Set `NEXT_PUBLIC_SITE_URL` if you want canonical, Open Graph, and sitemap URLs pointed at your own domain:
 
 ```powershell
 $env:NEXT_PUBLIC_SITE_URL = 'https://your-domain.example'
 npm run check
 ```
 
-To deploy on Vercel, import `adityaamore/portfolio` with the default Next.js preset (or serve `out/` on any static host with trailing slash support and custom `404.html`).
+To publish on Vercel, import `adityaamore/portfolio` with the default Next.js preset.
 
-## Project layout
+## Files
 
 ```text
-app/                App Router routes, metadata, global CSS, sitemap, robots, favicon
-components/         SiteLogo, SiteNav, PageArticle, TransitionLink, Guestbook, HeadingAnchor
-lib/                Verified profile/project content and metadata helpers
-public/fonts/shud/  Twelve self-hosted WOFF2 font files
-public/projects/    Five WebP screenshots of the YatraSetu prototype
-public/og.png       1200 x 630 social card
-docs/screenshots/   Captured desktop and mobile screenshots
-scripts/preview.mjs Dependency-free local static preview server
+app/                Routes, metadata, global CSS, favicon, robots, sitemap
+components/         SiteLogo, SiteNav, PageArticle, Guestbook, HeadingAnchor
+lib/                content.ts and metadata.ts
+public/fonts/shud/  12 self-hosted WOFF2 font subsets
+public/projects/    5 YatraSetu screenshots (WebP)
+public/og.png       1200 x 630 Open Graph card
+scripts/preview.mjs Minimal local static server for out/
 ```
-
-## Notes
-
-- No third-party tracking, analytics, or external font requests.
-- Guestbook entries live in browser `localStorage` until a backend is added.
-- Verified external links only: email (`adityamore.cse@gmail.com`), LinkedIn, YatraSetu live demo, and the YouTube walkthrough video.
