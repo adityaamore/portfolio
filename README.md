@@ -14,9 +14,9 @@ I am Aditya More, a second-year Computer Engineering student at Amrutvahini Coll
 | --- | --- |
 | ![YatraSetu desktop](docs/screenshots/yatrasetu-desktop.png) | ![YatraSetu mobile](docs/screenshots/yatrasetu-mobile.png) |
 
-| Timeline | Contact | Guestbook |
-| --- | --- | --- |
-| ![Timeline desktop](docs/screenshots/timeline-desktop.png) | ![Contact desktop](docs/screenshots/contact-desktop.png) | ![Guestbook desktop](docs/screenshots/guestbook-desktop.png) |
+| Timeline | Contact |
+| --- | --- |
+| ![Timeline desktop](docs/screenshots/timeline-desktop.png) | ![Contact desktop](docs/screenshots/contact-desktop.png) |
 
 ## Run locally
 
@@ -39,7 +39,6 @@ npm start
 | `/projects/yatrasetu/` | Full write-up of how YatraSetu models delays, plans, and state. |
 | `/timeline/` | HackCelestial 3.0 Finalist (`2026.09.27`), linking to the YatraSetu write-up. |
 | `/contact/` | Availability, email, and LinkedIn. |
-| `/guestbook/` | A small note box backed by browser `localStorage` (no backend yet). |
 | `/about/` | Longer bio, quick facts, and skills grouped by area. |
 
 ## Stack and design
@@ -64,7 +63,7 @@ To publish on Vercel, import `adityaamore/portfolio` with the default Next.js pr
 
 ```text
 app/                Routes, metadata, global CSS, favicon, robots, sitemap
-components/         SiteLogo, SiteNav, PageArticle, Guestbook, HeadingAnchor
+components/         SiteLogo, SiteNav, PageArticle, HeadingAnchor
 lib/                content.ts and metadata.ts
 public/fonts/shud/  12 self-hosted WOFF2 font subsets
 public/projects/    5 YatraSetu screenshots (WebP)
