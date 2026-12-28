@@ -116,9 +116,9 @@ i, em, nav, .sidenote {
 }
 @media (min-width: 640px) { .content-fade-out { display: none; } }
 
-/* Instant navigation with slow, calm blur-in reveal (never stalls blank) */
-.site-article { padding: 24px 0 0; animation: page-focus 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@keyframes page-focus { from { opacity: 0; filter: blur(7px); } to { opacity: 1; filter: blur(0); } }
+/* Instant navigation with slow, calm shud.in-paced blur-in (never stalls blank) */
+.site-article { padding: 24px 0 0; animation: page-focus 1.05s 0.08s cubic-bezier(0.32, 0.04, 0.24, 1) both; }
+@keyframes page-focus { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { .site-article { animation: none; filter: none; } }
 
 /* Frame, sticky rail, hairline rule */
@@ -128,7 +128,7 @@ i, em, nav, .sidenote {
 .site-logo { display: inline-flex; color: var(--r-600); transition: color 250ms ease; flex-shrink: 0; }
 .site-logo:hover, .site-logo:focus-visible { color: var(--r-800); }
 .nav-list { display: flex; gap: 8px; justify-content: flex-end; text-align: right; text-transform: lowercase; }
-.nav-item { margin-inline: -8px; color: var(--r-300); transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-item { margin-inline: -8px; color: var(--r-300); transition: color 450ms cubic-bezier(0.4, 0, 0.2, 1); }
 .nav-item--active { color: var(--r-800); }
 .nav-item:not(.nav-item--active):hover { color: var(--r-600); }
 .nav-link { display: inline-block; width: 100%; padding-inline: 8px; }

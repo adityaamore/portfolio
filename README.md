@@ -4,6 +4,20 @@ I am Aditya More, a second-year Computer Engineering student at Amrutvahini Coll
 
 ![Home at desktop width](docs/screenshots/home-desktop.png)
 
+## Screenshots
+
+| Home (mobile) | Projects |
+| --- | --- |
+| ![Home mobile](docs/screenshots/home-mobile.png) | ![Projects desktop](docs/screenshots/projects-desktop.png) |
+
+| YatraSetu (desktop) | YatraSetu (mobile) |
+| --- | --- |
+| ![YatraSetu desktop](docs/screenshots/yatrasetu-desktop.png) | ![YatraSetu mobile](docs/screenshots/yatrasetu-mobile.png) |
+
+| Timeline | Contact | Guestbook |
+| --- | --- | --- |
+| ![Timeline desktop](docs/screenshots/timeline-desktop.png) | ![Contact desktop](docs/screenshots/contact-desktop.png) | ![Guestbook desktop](docs/screenshots/guestbook-desktop.png) |
+
 ## Run locally
 
 Needs Node.js 20.9+ and npm.
@@ -33,7 +47,7 @@ npm start
 - Next.js App Router (`output: 'export'`, `trailingSlash: true`) with React and TypeScript.
 - Plain handcrafted CSS in `app/globals.css`, with no UI or animation libraries.
 - Self-hosted Kyoto, Inter, and Iosevka WOFF2 fonts in `public/fonts/shud/` (12 files total, no external font CDN or analytics).
-- Inspired by the minimal, type-led layout of `shud.in`: `#fcfcfc` paper, a `1px` vertical rule, a sticky right-aligned lowercase nav rail with my monochrome `AM` monogram, dot-leader rows, framed plates, margin sidenotes, and a soft blur-in reveal on route changes.
+- Inspired by the minimal, type-led layout of `shud.in`: `#fcfcfc` paper, a `1px` vertical rule, a sticky right-aligned lowercase nav rail with my monochrome `AM` monogram, dot-leader rows, framed plates with flush captions below each image, and a slow blur-in reveal (`1.05s`) on route changes.
 
 ## Deploy
 
@@ -55,5 +69,6 @@ lib/                content.ts and metadata.ts
 public/fonts/shud/  12 self-hosted WOFF2 font subsets
 public/projects/    5 YatraSetu screenshots (WebP)
 public/og.png       1200 x 630 Open Graph card
+docs/screenshots/   Fresh desktop and mobile captures plus manifest.json
 scripts/preview.mjs Minimal local static server for out/
 ```
