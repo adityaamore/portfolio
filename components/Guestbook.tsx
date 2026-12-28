@@ -200,7 +200,7 @@ export default function Guestbook() {
       </form>
 
       {entries.length === 0 ? (
-        <p className="guestbook-empty">No notes yet. Leave the first message.</p>
+        <p className="guestbook-empty">No notes yet.</p>
       ) : (
         <ul className="guestbook-list">
           {entries.map((entry) => (

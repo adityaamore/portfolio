@@ -245,9 +245,9 @@ body {
   background-color: var(--background);
   font-family: var(--sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 22px;
+  line-height: 24px;
   font-feature-settings: var(--font-features);
   font-variation-settings: 'wght' 440, var(--sans-variation);
   font-variant: common-ligatures contextual;
@@ -286,16 +286,16 @@ blockquote {
 @media (min-width: 640px) {
   body {
     padding: 40px;
-    font-size: 13.5px;
-    line-height: 24px;
+    font-size: 15px;
+    line-height: 27px;
   }
 }
 
 @media (min-width: 768px) {
   body {
     padding: 56px;
-    font-size: 14px;
-    line-height: 25px;
+    font-size: 15.5px;
+    line-height: 27px;
   }
 }
 
@@ -582,7 +582,7 @@ blockquote {
 /* --- Article grammar ------------------------------------------------------ */
 
 .site-article h1 {
-  margin-bottom: 25px;
+  margin-bottom: 27px;
   color: var(--r-600);
   font-weight: 600;
   font-variation-settings: 'wght' 600, var(--sans-variation);
@@ -591,8 +591,8 @@ blockquote {
 
 .site-article h2 {
   position: relative;
-  margin-top: 50px;
-  margin-bottom: 25px;
+  margin-top: 54px;
+  margin-bottom: 27px;
   color: var(--r-600);
   font-weight: 600;
   font-variation-settings: 'wght' 600, var(--sans-variation);
@@ -607,7 +607,7 @@ blockquote {
 }
 
 .site-article h3 {
-  margin-top: 25px;
+  margin-top: 27px;
   margin-bottom: 0;
   color: var(--r-600);
   font-weight: 600;
@@ -671,7 +671,7 @@ blockquote {
   white-space: nowrap;
   user-select: none;
   vertical-align: middle;
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1;
   letter-spacing: -0.005em;
   font-weight: 550;
@@ -687,7 +687,7 @@ blockquote {
 }
 
 .site-article p {
-  margin-top: 25px;
+  margin-top: 27px;
   margin-bottom: 0;
 }
 
@@ -714,7 +714,7 @@ blockquote {
 
 .site-article ul:not(.entry-list):not(.contact-list):not(.guestbook-list),
 .site-article ol {
-  margin-top: 25px;
+  margin-top: 27px;
   padding-left: 20px;
   list-style-position: outside;
   list-style-type: disc;
@@ -760,14 +760,14 @@ blockquote {
 .rule-short {
   width: 6rem;
   height: 0;
-  margin: 50px 0;
+  margin: 54px 0;
   border: 0;
   border-top: 1px solid var(--border);
 }
 
 .rule-spacer {
   height: 0;
-  margin: 25px 0;
+  margin: 27px 0;
   border: 0;
 }
 
@@ -826,8 +826,8 @@ blockquote {
 
 @media (min-width: 640px) {
   .sidenote {
-    font-size: 12.5px;
-    line-height: 21px;
+    font-size: 13.5px;
+    line-height: 23px;
   }
 }
 
@@ -898,7 +898,7 @@ blockquote {
   overflow: hidden;
   overflow-wrap: break-word;
   color: var(--r-100);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 400;
   font-variation-settings: 'wght' 440, var(--sans-variation);
   line-height: 1;
@@ -949,8 +949,8 @@ blockquote {
 /* --- Contact form (exact shud.in/guestbook single-container form) --------- */
 
 .contact-form {
-  margin-top: 25px;
-  margin-bottom: 50px;
+  margin-top: 27px;
+  margin-bottom: 54px;
   overflow: hidden;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -1075,7 +1075,7 @@ blockquote {
 .contact-list {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 27px;
   margin-top: 0;
 }
 
@@ -1103,7 +1103,7 @@ blockquote {
 .guestbook-list {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 27px;
   margin: 0;
   padding: 0;
   list-style: none;

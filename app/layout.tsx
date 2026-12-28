@@ -100,6 +100,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         />
         <link
           rel="preload"
+          href="/fonts/shud/inter-ext.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
           href="/fonts/shud/iosevka-core.woff2"
           as="font"
           type="font/woff2"
