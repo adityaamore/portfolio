@@ -116,9 +116,9 @@ i, em, nav, .sidenote {
 }
 @media (min-width: 640px) { .content-fade-out { display: none; } }
 
-/* Instant navigation with mount-only blur reveal */
-.site-article { padding: 24px 0 0; animation: page-focus 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes page-focus { from { opacity: 0.14; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+/* Instant navigation with slow, calm blur-in reveal (never stalls blank) */
+.site-article { padding: 24px 0 0; animation: page-focus 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes page-focus { from { opacity: 0; filter: blur(7px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { .site-article { animation: none; filter: none; } }
 
 /* Frame, sticky rail, hairline rule */
@@ -249,11 +249,12 @@ i, em, nav, .sidenote {
 .sidenote {
   display: block;
   clear: left;
-  width: 80%;
-  margin: 0.875rem auto 1.75rem;
+  width: 100%;
+  margin: 0.75rem 0 0;
   color: var(--r-400);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 12.5px;
+  line-height: 21px;
+  text-align: left;
   text-wrap: pretty;
 }
 @media (min-width: 640px) { .sidenote { font-size: 13.5px; line-height: 23px; } }
