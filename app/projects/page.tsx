@@ -17,8 +17,8 @@ export default function ProjectsPage() {
       <h1>Projects</h1>
 
       <p>
-        Built around one verified project: a travel disruption recovery prototype focused on
-        dependency modelling, state coherence and clear trade-offs.
+        One project so far: a browser prototype that tracks how a single travel delay
+        affects connected bookings.
       </p>
 
       <HeadingAnchor id="yatrasetu">
@@ -50,18 +50,18 @@ export default function ProjectsPage() {
       </HeadingAnchor>
 
       <p>
-        A travel disruption recovery platform prototype covering trip ingestion, an itinerary
-        dependency graph, a disruption simulation engine and a recovery planner. Built with
-        Team CodeHunters for a first hackathon; contribution: core application prototype and
-        hackathon build. It was a <strong>HackCelestial 3.0 Finalist</strong>.
+        Built with Team CodeHunters for our first hackathon, where it finished as a{' '}
+        <strong>HackCelestial 3.0 Finalist</strong>. I worked on the core app prototype.
+        The flow covers trip ingestion, a linked itinerary graph, delay simulation and
+        plan comparison.
       </p>
 
       <p>
-        The default demo models a Mumbai → Paris → Amsterdam trip of five connected bookings.
-        When a flight delay hits, deterministic TypeScript rules recalculate terminal exit,
-        transfer buffer and hotel check-in times, then compare three fixed plans: Recommended,
-        Lowest cost and Fastest. Built with React 19, TypeScript, Vite and Tailwind CSS, with{' '}
-        <code>localStorage</code> persistence and no backend or live travel APIs.
+        The demo loads a Mumbai → Paris → Amsterdam trip with five bookings. When you
+        delay the flight, plain TypeScript rules recalculate terminal exit, transfer
+        buffer and hotel arrival, then compare three fixed plans (Recommended, Lowest
+        cost and Fastest). It runs in the browser with React 19, TypeScript, Vite,
+        Tailwind CSS and <code>localStorage</code>, with no backend or live travel APIs.
       </p>
 
       <p>
@@ -84,14 +84,14 @@ export default function ProjectsPage() {
         </a>
         , or read the{' '}
         <TransitionLink className="prose-link" href="/projects/yatrasetu/">
-          full case study
+          case study
         </TransitionLink>
         .
       </p>
 
       <hr className="rule-short" />
 
-      <p>Technical profile and areas of focus:</p>
+      <p>Skills and tools:</p>
 
       <ul>
         {skillGroups.map((group) => (

@@ -14,19 +14,19 @@ export default function Home() {
       <h1>Aditya More</h1>
 
       <p>
-        Computer Engineering (CSE) student, class of 2029, at Amrutvahini College of
-        Engineering (Autonomous) in Sangamner, Maharashtra. Currently in the second year,
-        focused on backend, full-stack engineering, DSA and applied AI tooling.
+        Second-year Computer Engineering (CSE) student at Amrutvahini College of
+        Engineering (Autonomous) in Sangamner, Maharashtra (class of 2029). I spend most
+        of my time on backend work, full-stack web apps, DSA and applied AI tools.
       </p>
 
       <p>
-        The toolkit includes Java, TypeScript, JavaScript, SQL, React, Vite and Tailwind
-        CSS, with Spring Boot as a current learning focus alongside AI-assisted development
-        and cybersecurity fundamentals.
+        I work with Java, TypeScript, JavaScript, SQL, React, Vite and Tailwind CSS.
+        Right now I am learning Spring Boot alongside AI-assisted coding workflows and
+        cybersecurity basics.
       </p>
 
       <p>
-        Open to paid Summer 2027 internships in SDE, backend and full-stack roles. See{' '}
+        Open to paid Summer 2027 internships in SDE, backend and full-stack roles. Browse{' '}
         <TransitionLink className="prose-link" href="/projects/">
           projects
         </TransitionLink>
@@ -34,7 +34,7 @@ export default function Home() {
         <TransitionLink className="prose-link" href="/timeline/">
           timeline
         </TransitionLink>
-        , or reach out via{' '}
+        , or reach me through{' '}
         <TransitionLink className="prose-link" href="/contact/">
           contact
         </TransitionLink>

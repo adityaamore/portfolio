@@ -5,7 +5,7 @@ export default function SiteLogo() {
     <TransitionLink
       href="/"
       className="site-logo"
-      aria-label="Aditya More — home"
+      aria-label="Aditya More home"
       draggable={false}
     >
       <svg

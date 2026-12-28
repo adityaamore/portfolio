@@ -16,7 +16,7 @@ export default function ContactForm() {
     if (name.trim()) meta.push(`Name: ${name.trim()}`);
     if (email.trim()) meta.push(`Reply-to: ${email.trim()}`);
     if (meta.length > 0) {
-      lines.push('', '—', ...meta);
+      lines.push('', ...meta);
     }
     return lines.join('\n');
   }
@@ -30,7 +30,7 @@ export default function ContactForm() {
 
     const subject = name.trim()
       ? `Portfolio inquiry from ${name.trim()}`
-      : 'Portfolio inquiry — Summer 2027 Internship';
+      : 'Portfolio inquiry: Summer 2027 Internship';
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody())}`;
     setStatus('Opening the email client…');
     window.location.href = mailto;
@@ -48,7 +48,7 @@ export default function ContactForm() {
       setStatus('Draft copied to clipboard.');
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setStatus(`Copy failed — email ${site.email} directly.`);
+      setStatus(`Copy failed. Email ${site.email} directly.`);
     }
   }
 

@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata: Metadata = pageMetadata({
   title: 'YatraSetu',
   description:
-    'Case study of YatraSetu, a travel disruption recovery prototype built with Team CodeHunters and HackCelestial 3.0 Finalist.',
+    'Case study of YatraSetu, a travel disruption recovery prototype built with Team CodeHunters (HackCelestial 3.0 Finalist).',
   path: '/projects/yatrasetu/',
 });
 
@@ -28,7 +28,7 @@ function FramedPlate({ plate }: { plate: Plate }) {
         </div>
       </div>
       <span className="sidenote">
-        Plate {plate.plate} — {plate.title}. {plate.caption}
+        Plate {plate.plate}: {plate.title}. {plate.caption}
       </span>
     </div>
   );
@@ -43,16 +43,15 @@ export default function YatraSetuPage() {
 
       <p>
         <em>
-          The trip changes. The plan adapts. Built with Team CodeHunters as a HackCelestial
-          3.0 Finalist prototype, hosted live on Vercel.
+          Built with Team CodeHunters for HackCelestial 3.0 (Finalist). Live on Vercel.
         </em>
       </p>
 
       <p>
-        Most travel products focus on booking the trip. The harder engineering problem starts
-        when a single flight slips three hours and every downstream booking — pickup, check-in,
-        morning tour and onward train — shifts with it. YatraSetu models that dependency chain
-        directly in the browser.
+        Most travel apps help you book the trip. Problems start later, when a single
+        flight slips three hours and pushes the pickup, hotel check-in, morning tour and
+        onward train out of sync. YatraSetu models that chain of bookings right in the
+        browser.
       </p>
 
       <div className="sidenote-block framed">
@@ -111,18 +110,18 @@ export default function YatraSetuPage() {
           </div>
         </div>
         <span className="sidenote">
-          Each booking reads timing from the node before it. One delay propagates forward
-          before any recovery plan is chosen.
+          Each booking reads timing from the one before it, so a single delay ripples
+          forward before you pick a fix.
         </span>
       </div>
 
       <HeadingAnchor id="trip-chain">A trip is a chain</HeadingAnchor>
 
       <p>
-        Trip ingestion accepts flights, hotels, trains, transfers and activities with date
-        validation, or loads a ready-made Mumbai → Paris → Amsterdam itinerary in one click.
-        Five bookings sit on a single chronological rail: Air India AI-142, CDG airport
-        transfer, Hotel Lumière, Eiffel Tower Tour and Eurostar 9321.
+        You can add flights, hotels, trains, transfers and activities with date checks,
+        or load a sample Mumbai → Paris → Amsterdam trip in one click. Five bookings sit
+        on one timeline: Air India AI-142, CDG airport transfer, Hotel Lumière, Eiffel
+        Tower Tour and Eurostar 9321.
       </p>
 
       <FramedPlate plate={dashboard} />
@@ -130,24 +129,23 @@ export default function YatraSetuPage() {
       <HeadingAnchor id="delay-to-recovery">Impact propagation</HeadingAnchor>
 
       <p>
-        A flight delay or cancellation, train delay, unavailable hotel or cancelled activity
-        can be simulated. As the delay is adjusted, the engine in{' '}
-        <code>src/utils/impactEngine.ts</code> runs plain client-side TypeScript arithmetic:
+        You can simulate a flight delay or cancellation, a train delay, an unavailable
+        hotel, or a cancelled activity. As you adjust the delay,{' '}
+        <code>src/utils/impactEngine.ts</code> runs client-side TypeScript math:
       </p>
 
       <ol>
         <li>
-          <strong>Flight:</strong> scheduled touchdown plus simulated delay sets revised
-          arrival.
+          <strong>Flight:</strong> adds the simulated delay to the scheduled landing time.
         </li>
         <li>
-          <strong>Airport transfer:</strong> terminal exit is modelled as touchdown plus 60
-          minutes for immigration, baggage and customs. If pickup falls before exit, it is
-          missed; under 45 minutes of margin flags a tight buffer.
+          <strong>Airport transfer:</strong> estimates terminal exit as landing plus 60
+          minutes for immigration, bags and customs. If pickup comes before exit, it marks
+          the transfer missed; under 45 minutes flags a tight buffer.
         </li>
         <li>
-          <strong>Hotel, tour and train:</strong> estimated hotel arrival adds a 45-minute
-          drive, then downstream fixed timings are compared against the revised timeline.
+          <strong>Hotel, tour and train:</strong> adds a 45-minute drive for hotel arrival,
+          then checks later bookings against the new timeline.
         </li>
       </ol>
 
@@ -155,23 +153,20 @@ export default function YatraSetuPage() {
 
       <HeadingAnchor id="three-plans">Recovery planner</HeadingAnchor>
 
-      <p>
-        Rather than hiding trade-offs behind a single answer, the recovery planner compares
-        three concrete strategies side by side:
-      </p>
+      <p>It compares three fixed plans side by side:</p>
 
       <ul>
         <li>
-          <strong>Recommended</strong> — Keep the flight, move the airport pickup to 11:00 PM
-          and reschedule the Eiffel Tower tour to 20 September.
+          <strong>Recommended:</strong> keep the flight, move pickup to 11:00 PM and shift
+          the Eiffel Tower tour to 20 September.
         </li>
         <li>
-          <strong>Lowest cost</strong> — Keep the flight, re-dispatch the transfer and cancel
-          the tour for a refund.
+          <strong>Lowest cost:</strong> keep the flight, re-dispatch the transfer and
+          cancel the tour for a refund.
         </li>
         <li>
-          <strong>Fastest</strong> — Switch to an earlier partner flight and keep the transfer
-          and tour untouched, at the highest added cost.
+          <strong>Fastest:</strong> switch to an earlier partner flight and leave the
+          transfer and tour untouched, at the highest added cost.
         </li>
       </ul>
 
@@ -182,30 +177,28 @@ export default function YatraSetuPage() {
       <HeadingAnchor id="apply-plan">State persistence</HeadingAnchor>
 
       <p>
-        Choosing a plan rewrites the itinerary across all affected bookings.{' '}
-        <code>TripProvider</code> mirrors state to browser <code>localStorage</code> under{' '}
-        <code>yatrasetu_trip</code>, <code>yatrasetu_recovered</code> and{' '}
-        <code>yatrasetu_delay</code>, so reloading on the recovered itinerary preserves the
-        exact state during a live demo.
+        Applying a plan updates every affected booking. <code>TripProvider</code> writes
+        state to browser <code>localStorage</code> under <code>yatrasetu_trip</code>,{' '}
+        <code>yatrasetu_recovered</code> and <code>yatrasetu_delay</code>, so refreshing
+        during a demo keeps the recovered itinerary on screen.
       </p>
 
       <FramedPlate plate={updated} />
 
-      <HeadingAnchor id="scope">Honest scope</HeadingAnchor>
+      <HeadingAnchor id="limits">Limits</HeadingAnchor>
 
       <p>
-        The prototype is intentionally scoped to one trip and one disruption at a time. There
-        is no backend, no database, no live airline or hotel API, no real bookings and no
-        payments. Although the hackathon title mentions “AI”, the recovery logic inside{' '}
-        <code>impactEngine.ts</code> is deterministic TypeScript rules — not an LLM or machine
-        learning model.
+        The prototype handles one trip and one disruption at a time. There is no backend,
+        database, live airline or hotel API, booking flow or payment integration. Although
+        the hackathon title mentions AI, the logic in <code>impactEngine.ts</code> uses
+        deterministic TypeScript rules with no LLM or machine learning model.
       </p>
 
       <HeadingAnchor id="stack">Stack and links</HeadingAnchor>
 
       <p>
-        Built with {stackItems.join(', ')}. Type-checked with <code>tsc</code>, linted with{' '}
-        <code>oxlint</code>, and paired with assert-based scenario checks in{' '}
+        Built with {stackItems.join(', ')}. Type-checked with <code>tsc</code>, linted
+        with <code>oxlint</code>, and backed by scenario assertions in{' '}
         <code>scripts/verify-scenarios.js</code>.
       </p>
 
