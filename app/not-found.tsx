@@ -7,8 +7,9 @@ export default function NotFound() {
       <p>
         This page does not exist. Try{' '}
         <Link className="prose-link" href="/projects/" prefetch={false}>projects</Link>,{' '}
-        <Link className="prose-link" href="/timeline/" prefetch={false}>timeline</Link> or{' '}
-        <Link className="prose-link" href="/contact/" prefetch={false}>contact</Link>.
+        <Link className="prose-link" href="/timeline/" prefetch={false}>timeline</Link>,{' '}
+        <Link className="prose-link" href="/contact/" prefetch={false}>contact</Link> or{' '}
+        <Link className="prose-link" href="/guestbook/" prefetch={false}>guestbook</Link>.
       </p>
     </>
   );

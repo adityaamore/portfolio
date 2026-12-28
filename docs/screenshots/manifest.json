@@ -99,6 +99,20 @@
       "errors": [],
       "bytes": 34765,
       "sha256": "8130e973446dee7c1134d105df717519c97d0c3b1a72185e3f9959757c0a4d69"
+    },
+    {
+      "file": "guestbook-desktop.png",
+      "route": "/guestbook/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "title": "Guestbook - Aditya More",
+      "overflow": false,
+      "errors": [],
+      "bytes": 29057,
+      "sha256": "542444e0bd301fe2e8e6a76c034bf4ed680b59df17e8ad529c717cf1481f311a"
     }
   ]
 }

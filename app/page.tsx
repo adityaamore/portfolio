@@ -23,6 +23,7 @@ export default function Home() {
         <Link className="prose-link" href="/projects/" prefetch={false}>projects</Link>,{' '}
         <Link className="prose-link" href="/timeline/" prefetch={false}>timeline</Link>, or reach me through{' '}
         <Link className="prose-link" href="/contact/" prefetch={false}>contact</Link>,{' '}
+        <Link className="prose-link" href="/guestbook/" prefetch={false}>guestbook</Link>,{' '}
         <a className="prose-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or{' '}
         <a className="prose-link" href={`mailto:${site.email}`}>email</a>.
       </p>

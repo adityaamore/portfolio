@@ -9,6 +9,7 @@ const items = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Timeline', href: '/timeline/' },
   { label: 'Contact', href: '/contact/' },
+  { label: 'Guestbook', href: '/guestbook/' },
 ] as const;
 
 const isActive = (current: string, href: string) => {

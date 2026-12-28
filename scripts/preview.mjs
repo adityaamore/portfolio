@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Tiny static preview server for the exported site in ./out.
+ * Tiny server for the exported site in ./out, plus the guestbook API.
  * Usage: npm run build && npm start   (or PORT=5000 npm start)
  */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleGuestbook } from './guestbook.mjs';
 
 const root = resolve(fileURLToPath(new URL('../out', import.meta.url)));
 const port = Number(process.env.PORT || 4173);
@@ -57,13 +58,18 @@ function resolveRequest(pathname) {
 }
 
 const server = createServer((req, res) => {
+  const url = new URL(req.url || '/', 'http://localhost');
+  if (url.pathname === '/api/guestbook' || url.pathname === '/api/guestbook/') {
+    void handleGuestbook(req, res);
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Method Not Allowed');
     return;
   }
 
-  const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const file = resolveRequest(url.pathname);
 
   if (!file) {
