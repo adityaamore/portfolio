@@ -258,9 +258,6 @@ i, em, nav, .sidenote {
   text-wrap: pretty;
 }
 @media (min-width: 640px) { .sidenote { font-size: 13.5px; line-height: 23px; } }
-@media (min-width: 1220px) {
-  .sidenote { display: inline; float: right; clear: right; width: 50%; margin: 0 -50% 0 0; padding-left: 1.75rem; }
-}
 
 /* Dot leaders (timeline) */
 .entry-item { font-weight: 500; font-variation-settings: 'wght' 500, var(--sans-var); }
