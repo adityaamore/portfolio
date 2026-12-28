@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeadingAnchor from '@/components/HeadingAnchor';
+import StackList from '@/components/StackList';
 import { site, skillGroups } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -45,7 +46,7 @@ export default function ProjectsPage() {
       <hr className="rule-short" />
       <p>Skills and tools:</p>
       <ul>
-        {skillGroups.map((g) => <li key={g.label}><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}
+        {skillGroups.map((g) => <li key={g.label}><strong>{g.label}:</strong> <StackList items={g.items} /></li>)}
       </ul>
     </>
   );

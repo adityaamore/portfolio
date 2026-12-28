@@ -244,6 +244,7 @@ i, em, nav, .sidenote {
 .sidenote-content { float: left; width: 100%; }
 .framed-inner { padding: 0.875rem; background: #fff; border: 1px solid var(--border); }
 .framed-inner img { width: 100%; margin: 0; }
+.home-plate { display: block; }
 .chain-diagram { width: 100%; }
 
 .sidenote {
@@ -259,10 +260,16 @@ i, em, nav, .sidenote {
 }
 @media (min-width: 640px) { .sidenote { font-size: 13.5px; line-height: 23px; } }
 
+/* Stack logos */
+.stack-list { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+.stack-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stack-text { display: block; }
+.stack-logo { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
+
 /* Dot leaders (timeline) */
 .entry-item { font-weight: 500; font-variation-settings: 'wght' 500, var(--sans-var); }
 .entry-row { display: flex; gap: 4px; align-items: center; margin-inline: -8px; padding-inline: 8px; }
-.entry-title { color: var(--r-500); text-wrap: pretty; transition: color 150ms ease; }
+.entry-title { color: var(--r-500); text-wrap: pretty; text-decoration: underline from-font var(--r-300); text-underline-offset: 3px; transition: color 150ms ease; }
 .dot-leaders {
   flex: 1 1 0%;
   min-width: 0;
@@ -333,7 +340,5 @@ i, em, nav, .sidenote {
 .gb-btn { padding: 8px 12px; font-size: 14px; line-height: 20px; color: var(--r-500); background: none; border: 0; cursor: pointer; transition: color 150ms ease; }
 .gb-btn:hover:not(:disabled) { color: var(--r-800); }
 .gb-btn:disabled { color: var(--r-300); cursor: not-allowed; }
-.gb-remove { margin-left: 10px; padding: 0; font-family: var(--serif), Georgia, serif; font-style: italic; font-size: 0.9em; color: var(--r-200); background: none; border: 0; cursor: pointer; opacity: 0; transition: opacity 150ms ease, color 150ms ease; }
-.gb-item:hover .gb-remove, .gb-remove:focus-visible { opacity: 1; }
-.gb-remove:hover { color: var(--r-600); }
+.gb-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 button { background: none; border: 0; cursor: pointer; }

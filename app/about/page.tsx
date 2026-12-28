@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HeadingAnchor from '@/components/HeadingAnchor';
+import StackList from '@/components/StackList';
 import { about, skillGroups } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -23,7 +24,7 @@ export default function AboutPage() {
       {skillGroups.map((g) => (
         <div key={g.label}>
           <h3>{g.label}</h3>
-          <ul>{g.items.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p><StackList items={g.items} /></p>
         </div>
       ))}
     </>

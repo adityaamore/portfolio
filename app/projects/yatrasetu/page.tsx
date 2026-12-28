@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeadingAnchor from '@/components/HeadingAnchor';
+import StackList from '@/components/StackList';
 import { plates, site, stackItems, type Plate } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -101,8 +102,9 @@ export default function YatraSetuPage() {
       </p>
 
       <HeadingAnchor id="stack">Stack and links</HeadingAnchor>
+      <p><StackList items={stackItems} /></p>
       <p>
-        Built with {stackItems.join(', ')}. Type-checked with <code>tsc</code>, linted with <code>oxlint</code>, and backed by scenario assertions in <code>scripts/verify-scenarios.js</code>.
+        Type-checked with <code>tsc</code>, linted with <code>oxlint</code>, and backed by scenario assertions in <code>scripts/verify-scenarios.js</code>.
       </p>
       <p>
         <a className="prose-link" href={site.demo} target="_blank" rel="noopener noreferrer">Open the live prototype</a>, or{' '}
