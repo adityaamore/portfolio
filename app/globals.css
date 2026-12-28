@@ -244,7 +244,6 @@ i, em, nav, .sidenote {
 .sidenote-content { float: left; width: 100%; }
 .framed-inner { padding: 0.875rem; background: #fff; border: 1px solid var(--border); }
 .framed-inner img { width: 100%; margin: 0; }
-.home-plate { display: block; }
 .chain-diagram { width: 100%; }
 
 .sidenote {
@@ -261,10 +260,14 @@ i, em, nav, .sidenote {
 @media (min-width: 640px) { .sidenote { font-size: 13.5px; line-height: 23px; } }
 
 /* Stack logos */
-.stack-list { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
-.stack-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stack-groups { margin-top: 27px; }
+.stack-group + .stack-group { margin-top: 27px; }
+.stack-label { margin: 0 0 8px !important; color: var(--r-300); font-family: var(--serif), Georgia, serif; font-style: italic; }
+.stack-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.stack-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 10px; background: #fff; border: 1px solid var(--border); border-radius: 4px; font-size: 13.5px; line-height: 18px; }
 .stack-text { display: block; }
-.stack-logo { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
+.stack-logo { width: 18px; height: 18px; flex-shrink: 0; }
+.stack-letter { display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--r-50); color: var(--r-500); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 
 /* Dot leaders (timeline) */
 .entry-item { font-weight: 500; font-variation-settings: 'wght' 500, var(--sans-var); }

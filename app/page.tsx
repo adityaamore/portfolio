@@ -1,14 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { plates, site } from '@/lib/content';
+import { site } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = pageMetadata({ description: site.description, path: '/' });
 
 export default function Home() {
-  const [dashboard] = plates;
-
   return (
     <>
       <h1>Aditya More</h1>
@@ -27,20 +24,6 @@ export default function Home() {
         <a className="prose-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>, or{' '}
         <a className="prose-link" href={`mailto:${site.email}`}>email</a>.
       </p>
-
-      <hr className="rule-short" />
-      <p>
-        <strong>YatraSetu</strong>, a <strong>HackCelestial 3.0 Finalist</strong> built with Team CodeHunters, shows how one travel delay affects connected bookings and compares ways to recover.{' '}
-        <a className="prose-link" href={site.demo} target="_blank" rel="noopener noreferrer">Live demo</a> or{' '}
-        <Link className="prose-link" href="/projects/yatrasetu/" prefetch={false}>case study</Link>.
-      </p>
-      <div className="sidenote-block">
-        <div className="sidenote-content">
-          <Link className="framed-inner home-plate" href="/projects/yatrasetu/" prefetch={false}>
-            <Image src={dashboard.src} alt={dashboard.alt} width={dashboard.width} height={dashboard.height} />
-          </Link>
-        </div>
-      </div>
     </>
   );
 }

@@ -45,9 +45,14 @@ export default function ProjectsPage() {
 
       <hr className="rule-short" />
       <p>Skills and tools:</p>
-      <ul>
-        {skillGroups.map((g) => <li key={g.label}><strong>{g.label}:</strong> <StackList items={g.items} /></li>)}
-      </ul>
+      <div className="stack-groups">
+        {skillGroups.map((g) => (
+          <div className="stack-group" key={g.label}>
+            <p className="stack-label">{g.label}</p>
+            <StackList items={g.items} />
+          </div>
+        ))}
+      </div>
     </>
   );
 }
