@@ -28,7 +28,7 @@ npm run check
 npm start
 ```
 
-`npm run check` runs TypeScript, ESLint, and the Next.js static export into `out/`. `npm start` serves `out/` at `http://127.0.0.1:4173/`. Override the port with `PORT=5000 npm start` (or `$env:PORT = '5000'; npm start` on PowerShell).
+`npm run check` runs TypeScript, ESLint, and the Next.js static export into `out/`. `npm start` serves `out/` at `http://127.0.0.1:4173/`. When `PORT` is set, the server listens on `0.0.0.0` (override with `HOST`). Override the port with `PORT=5000 npm start` (or `$env:PORT = '5000'; npm start` on PowerShell).
 
 ## Pages
 

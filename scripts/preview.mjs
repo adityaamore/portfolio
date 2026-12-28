@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('../out', import.meta.url)));
 const port = Number(process.env.PORT || 4173);
-const host = process.env.HOST || '127.0.0.1';
+// Hosting platforms set PORT and need the server reachable from outside the container.
+const host = process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -79,7 +80,8 @@ const server = createServer((req, res) => {
   }
 
   const ext = extname(file).toLowerCase();
-  const immutable = /\.[a-zA-Z0-9_-]{8,}\.(js|css|woff2|webp|avif|png|svg)$/.test(file);
+  // Next.js puts content-hashed build assets here, so they never change under the same URL.
+  const immutable = file.startsWith(join(root, '_next', 'static') + sep);
   res.writeHead(200, {
     'Content-Type': types[ext] || 'application/octet-stream',
     'Content-Length': statSync(file).size,
