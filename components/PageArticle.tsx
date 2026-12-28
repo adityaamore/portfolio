@@ -1,17 +1,14 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { usePageTransition } from '@/components/PageTransition';
+import { usePathname } from 'next/navigation';
 
 export default function PageArticle({ children }: { children: ReactNode }) {
-  const { phase } = usePageTransition();
+  const pathname = usePathname() ?? '/';
 
-  const className =
-    phase === 'hidden'
-      ? 'site-article site-article--hidden'
-      : phase === 'revealing'
-        ? 'site-article site-article--revealing'
-        : 'site-article';
-
-  return <article className={className}>{children}</article>;
+  return (
+    <article key={pathname} className="site-article">
+      {children}
+    </article>
+  );
 }

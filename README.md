@@ -37,7 +37,7 @@ PORT=5000 npm start
 | `/projects/` | Projects | YatraSetu summary, links to the demo and walkthrough, and skill groups. |
 | `/projects/yatrasetu/` | YatraSetu | Case study covering the booking chain, delay math, three recovery plans, persistence, limits, and stack. |
 | `/timeline/` | Timeline | HackCelestial 3.0 Finalist entry linking directly to the YatraSetu case study. |
-| `/contact/` | Contact | Summer 2027 availability, bordered message draft form, email, and LinkedIn. |
+| `/contact/` | Contact | Summer 2027 availability, email, and LinkedIn. |
 | `/guestbook/` | Guestbook | Visitor note form and message list saved in browser `localStorage` (no backend yet). |
 | `/about/` | About | Longer profile, quick facts, and skills grouped by area. |
 
@@ -50,7 +50,7 @@ The layout follows a quiet, type-led grammar inspired by `shud.in`:
 - Off-white `#fcfcfc` background, slate-grey ink scale, and one `1px` vertical hairline divider that flips horizontal below `420px`.
 - Sticky right-aligned lowercase nav rail (`about`, `projects`, `timeline`, `contact`, `guestbook`) with a minimal monochrome `AM` monogram above it.
 - Self-hosted fonts in `public/fonts/shud/` (12 WOFF2 files: Kyoto regular, italic, bold, and bold-italic in core and extended subsets; Inter core and extended; Iosevka core and extended). No external font CDN or analytics requests.
-- Continuous opacity and blur page transitions (`0.32s` out, `0.56s` in) with a safety timeout so navigation never stalls on rapid clicks or browser Back/Forward.
+- Mount-only opacity and blur enter animation (`0.52s`) with instant native Next.js routing so pages never stall blank on rapid clicks or browser Back/Forward.
 - Dot-leader index rows, hover-revealed `#` section anchors, `.framed` screenshot plates, and right-margin sidenotes floating beside the reading column on wide screens (`>= 1220px`).
 
 All styling is plain handcrafted CSS in `app/globals.css`, with no UI or animation libraries.
@@ -74,7 +74,7 @@ To deploy on Vercel, import `adityaamore/portfolio` with the default Next.js pre
 
 ```text
 app/                App Router routes, metadata, global CSS, sitemap, robots, favicon
-components/         SiteLogo, SiteNav, PageTransition, PageArticle, TransitionLink, ContactForm, Guestbook, HeadingAnchor
+components/         SiteLogo, SiteNav, PageArticle, TransitionLink, Guestbook, HeadingAnchor
 lib/                Verified profile/project content and metadata helpers
 public/fonts/shud/  Twelve self-hosted WOFF2 font files
 public/projects/    Five WebP screenshots of the YatraSetu prototype

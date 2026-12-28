@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { site, siteUrl } from '@/lib/content';
 import SiteNav from '@/components/SiteNav';
 import PageArticle from '@/components/PageArticle';
-import { PageTransitionProvider } from '@/components/PageTransition';
 import './globals.css';
 
 const person = {
@@ -88,7 +87,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" style={{ viewTransitionName: 'root' }}>
+    <html lang="en">
       <head>
         <meta name="color-scheme" content="only light" />
         <link
@@ -126,13 +125,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </a>
         <div className="content-fade-out" aria-hidden="true" />
         <div className="site-frame">
-          <PageTransitionProvider>
-            <SiteNav />
-            <main id="main" className="site-main">
-              <div className="site-rule" aria-hidden="true" />
-              <PageArticle>{children}</PageArticle>
-            </main>
-          </PageTransitionProvider>
+          <SiteNav />
+          <main id="main" className="site-main">
+            <div className="site-rule" aria-hidden="true" />
+            <PageArticle>{children}</PageArticle>
+          </main>
         </div>
         <script
           type="application/ld+json"

@@ -80,7 +80,7 @@ export const timeline: TimelineEntry[] = [
   {
     index: '01',
     name: 'HackCelestial 3.0 Finalist',
-    type: 'Hackathon',
+    type: '2026.09.27',
     href: '/projects/yatrasetu/',
     featured: true,
   },

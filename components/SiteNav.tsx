@@ -1,8 +1,8 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import SiteLogo from '@/components/SiteLogo';
 import TransitionLink from '@/components/TransitionLink';
-import { usePageTransition } from '@/components/PageTransition';
 
 const items = [
   { label: 'About', href: '/' },
@@ -19,8 +19,8 @@ function isActive(current: string, href: string) {
 }
 
 export default function SiteNav() {
-  const { activePath } = usePageTransition();
-  const current = activePath.replace(/\/+$/, '') || '/';
+  const pathname = usePathname() ?? '/';
+  const current = pathname.replace(/\/+$/, '') || '/';
 
   return (
     <nav className="site-nav" aria-label="Primary">

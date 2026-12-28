@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import ContactForm from '@/components/ContactForm';
 import { site } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -32,9 +31,7 @@ export default function ContactPage() {
 
       <p>{site.availability}</p>
 
-      <ContactForm />
-
-      <ul className="contact-list">
+      <ul className="contact-list contact-list--spaced">
         {contactLinks.map((item) => (
           <li key={item.href}>
             <p className="contact-list-value">

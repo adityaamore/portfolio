@@ -361,36 +361,27 @@ blockquote {
   }
 }
 
-/* --- Page transitions: continuous opacity + blur, no layer-teardown pop --- */
+/* --- Page transitions: instant navigation, never-blank blur-in reveal ---- */
 
 .site-article {
   padding: 24px 0 0;
-  opacity: 1;
-  filter: blur(0px);
-  transition:
-    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: page-focus 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.site-article--revealing {
-  opacity: 1;
-  filter: blur(0px);
-}
-
-.site-article--hidden {
-  opacity: 0;
-  filter: blur(6px);
-  transition:
-    opacity 0.32s cubic-bezier(0.55, 0, 0.85, 0.35),
-    filter 0.32s cubic-bezier(0.55, 0, 0.85, 0.35);
-  pointer-events: none;
+@keyframes page-focus {
+  0% {
+    opacity: 0.14;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-article,
-  .site-article--revealing,
-  .site-article--hidden {
-    transition: none;
+  .site-article {
+    animation: none;
     filter: none;
   }
 }
@@ -1077,6 +1068,10 @@ blockquote {
   flex-direction: column;
   gap: 27px;
   margin-top: 0;
+}
+
+.contact-list--spaced {
+  margin-top: 27px;
 }
 
 .contact-list-value {
