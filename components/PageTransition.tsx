@@ -23,82 +23,109 @@ const TransitionContext = createContext<TransitionContextValue>({
   navigate: () => {},
 });
 
-const EXIT_MS = 380;
-const ENTER_SETTLE_MS = 700;
+const EXIT_MS = 320;
+const STUCK_GUARD_MS = 1200;
+const ENTER_SETTLE_MS = 640;
+
+function normalizePath(raw: string): string {
+  const pathOnly = raw.split('#')[0].split('?')[0];
+  return pathOnly.replace(/\/+$/, '') || '/';
+}
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname() ?? '/';
+  const normalizedPathname = normalizePath(pathname);
+
   const [phase, setPhase] = useState<'idle' | 'hidden' | 'revealing'>('idle');
   const [pendingPath, setPendingPath] = useState<string | null>(null);
+
   const exitTimerRef = useRef<number | null>(null);
+  const guardTimerRef = useRef<number | null>(null);
   const settleTimerRef = useRef<number | null>(null);
-  const revealRaf1Ref = useRef<number | null>(null);
-  const revealRaf2Ref = useRef<number | null>(null);
+  const revealRafRef = useRef<number | null>(null);
   const popstateTargetRef = useRef<string | null>(null);
-  const lastPathRef = useRef<string>(pathname);
+  const lastPathRef = useRef<string>(normalizedPathname);
 
   const clearTimers = useCallback(() => {
     if (exitTimerRef.current !== null) {
       window.clearTimeout(exitTimerRef.current);
       exitTimerRef.current = null;
     }
+    if (guardTimerRef.current !== null) {
+      window.clearTimeout(guardTimerRef.current);
+      guardTimerRef.current = null;
+    }
     if (settleTimerRef.current !== null) {
       window.clearTimeout(settleTimerRef.current);
       settleTimerRef.current = null;
     }
-    if (revealRaf1Ref.current !== null) {
-      window.cancelAnimationFrame(revealRaf1Ref.current);
-      revealRaf1Ref.current = null;
-    }
-    if (revealRaf2Ref.current !== null) {
-      window.cancelAnimationFrame(revealRaf2Ref.current);
-      revealRaf2Ref.current = null;
+    if (revealRafRef.current !== null) {
+      window.cancelAnimationFrame(revealRafRef.current);
+      revealRafRef.current = null;
     }
   }, []);
+
+  const recoverIdle = useCallback(() => {
+    clearTimers();
+    setPendingPath(null);
+    setPhase('idle');
+  }, [clearTimers]);
 
   useEffect(() => {
     function onPopState() {
-      popstateTargetRef.current = window.location.pathname;
+      popstateTargetRef.current = normalizePath(window.location.pathname);
+      clearTimers();
+      setPendingPath(null);
+      setPhase('idle');
     }
+
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible') {
+        setPendingPath(null);
+        setPhase((prev) => (prev === 'hidden' ? 'idle' : prev));
+      }
+    }
+
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [clearTimers]);
 
   useEffect(() => {
-    if (lastPathRef.current === pathname) return;
-    lastPathRef.current = pathname;
+    if (lastPathRef.current === normalizedPathname) return;
+    lastPathRef.current = normalizedPathname;
 
     clearTimers();
 
-    if (popstateTargetRef.current === pathname) {
+    if (popstateTargetRef.current === normalizedPathname) {
       popstateTargetRef.current = null;
     } else if (!window.location.hash && window.scrollY !== 0) {
       window.scrollTo({ left: window.scrollX, top: 0, behavior: 'instant' });
     }
 
-    revealRaf1Ref.current = window.requestAnimationFrame(() => {
-      revealRaf1Ref.current = null;
-      revealRaf2Ref.current = window.requestAnimationFrame(() => {
-        revealRaf2Ref.current = null;
-        setPendingPath(null);
-        setPhase('revealing');
-        settleTimerRef.current = window.setTimeout(() => {
-          settleTimerRef.current = null;
-          setPhase('idle');
-        }, ENTER_SETTLE_MS);
-      });
+    revealRafRef.current = window.requestAnimationFrame(() => {
+      revealRafRef.current = null;
+      setPendingPath(null);
+      setPhase('revealing');
+      settleTimerRef.current = window.setTimeout(() => {
+        settleTimerRef.current = null;
+        setPhase('idle');
+      }, ENTER_SETTLE_MS);
     });
-  }, [pathname, clearTimers]);
+  }, [normalizedPathname, clearTimers]);
 
   useEffect(() => clearTimers, [clearTimers]);
 
   const navigate = useCallback(
     (href: string) => {
-      const normalizedTarget = href.split('#')[0].replace(/\/+$/, '') || '/';
-      const normalizedCurrent = pathname.replace(/\/+$/, '') || '/';
+      const normalizedTarget = normalizePath(href);
 
-      if (normalizedTarget === normalizedCurrent) {
+      if (normalizedTarget === normalizedPathname) {
+        recoverIdle();
         if (href.includes('#')) {
           router.push(href);
         }
@@ -110,6 +137,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
       if (prefersReduced) {
+        recoverIdle();
         router.push(href);
         return;
       }
@@ -121,12 +149,19 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       exitTimerRef.current = window.setTimeout(() => {
         exitTimerRef.current = null;
         router.push(href);
+
+        // Safety net: never leave the page stuck hidden if navigation stalls.
+        guardTimerRef.current = window.setTimeout(() => {
+          guardTimerRef.current = null;
+          setPendingPath(null);
+          setPhase('idle');
+        }, STUCK_GUARD_MS);
       }, EXIT_MS);
     },
-    [pathname, router, clearTimers],
+    [normalizedPathname, router, clearTimers, recoverIdle],
   );
 
-  const activePath = pendingPath ?? pathname;
+  const activePath = pendingPath ?? normalizedPathname;
 
   return (
     <TransitionContext.Provider value={{ activePath, phase, navigate }}>

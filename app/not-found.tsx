@@ -11,12 +11,16 @@ export default function NotFound() {
           projects
         </TransitionLink>
         ,{' '}
-        <TransitionLink className="prose-link" href="/credentials/">
-          credentials
-        </TransitionLink>{' '}
-        or{' '}
+        <TransitionLink className="prose-link" href="/timeline/">
+          timeline
+        </TransitionLink>
+        ,{' '}
         <TransitionLink className="prose-link" href="/contact/">
           contact
+        </TransitionLink>{' '}
+        or{' '}
+        <TransitionLink className="prose-link" href="/guestbook/">
+          guestbook
         </TransitionLink>
         .
       </p>

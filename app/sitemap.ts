@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/credentials/`,
+      url: `${siteUrl}/timeline/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -42,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/guestbook/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
   ];
 }

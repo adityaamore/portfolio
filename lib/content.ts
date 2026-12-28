@@ -68,20 +68,20 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export type Credential = {
+export type TimelineEntry = {
   index: string;
   name: string;
   type: string;
-  note?: string;
   href?: string;
   featured?: boolean;
 };
 
-export const credentials: Credential[] = [
+export const timeline: TimelineEntry[] = [
   {
     index: '01',
     name: 'HackCelestial 3.0 Finalist',
     type: 'Hackathon',
+    href: '/projects/yatrasetu/',
     featured: true,
   },
 ];

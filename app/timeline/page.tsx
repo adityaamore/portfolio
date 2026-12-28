@@ -1,23 +1,23 @@
 import type { Metadata } from 'next';
 import TransitionLink from '@/components/TransitionLink';
-import { credentials } from '@/lib/content';
+import { timeline } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Credentials',
+  title: 'Timeline',
   description:
-    'Recognition and campus roles for Aditya More, including HackCelestial 3.0 Finalist.',
-  path: '/credentials/',
+    'Selected timeline for Aditya More, including HackCelestial 3.0 Finalist.',
+  path: '/timeline/',
 });
 
-export default function CredentialsPage() {
+export default function TimelinePage() {
   return (
     <>
-      <h1 className="sr-only">Credentials</h1>
+      <h1 className="sr-only">Timeline</h1>
 
       <div>
         <ul className="entry-list">
-          {credentials.map((entry) => {
+          {timeline.map((entry) => {
             const inner = (
               <>
                 <span className="entry-title">{entry.name}</span>

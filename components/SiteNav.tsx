@@ -7,8 +7,9 @@ import { usePageTransition } from '@/components/PageTransition';
 const items = [
   { label: 'About', href: '/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'Credentials', href: '/credentials/' },
+  { label: 'Timeline', href: '/timeline/' },
   { label: 'Contact', href: '/contact/' },
+  { label: 'Guestbook', href: '/guestbook/' },
 ] as const;
 
 function isActive(current: string, href: string) {

@@ -361,31 +361,28 @@ blockquote {
   }
 }
 
-/* --- Page transitions: GPU-promoted only during motion, razor-sharp idle -- */
+/* --- Page transitions: continuous opacity + blur, no layer-teardown pop --- */
 
 .site-article {
   padding: 24px 0 0;
   opacity: 1;
+  filter: blur(0px);
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.56s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-article--revealing {
   opacity: 1;
   filter: blur(0px);
-  transform: translateZ(0);
-  will-change: opacity, filter;
-  transition:
-    opacity 0.66s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.66s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-article--hidden {
   opacity: 0;
-  filter: blur(7px);
-  transform: translateZ(0);
-  will-change: opacity, filter;
+  filter: blur(6px);
   transition:
-    opacity 0.38s cubic-bezier(0.55, 0, 0.85, 0.35),
-    filter 0.38s cubic-bezier(0.55, 0, 0.85, 0.35);
+    opacity 0.32s cubic-bezier(0.55, 0, 0.85, 0.35),
+    filter 0.32s cubic-bezier(0.55, 0, 0.85, 0.35);
   pointer-events: none;
 }
 
@@ -395,8 +392,6 @@ blockquote {
   .site-article--hidden {
     transition: none;
     filter: none;
-    transform: none;
-    will-change: auto;
   }
 }
 
@@ -717,7 +712,7 @@ blockquote {
   border-radius: var(--radius-xs);
 }
 
-.site-article ul:not(.entry-list):not(.contact-list),
+.site-article ul:not(.entry-list):not(.contact-list):not(.guestbook-list),
 .site-article ol {
   margin-top: 25px;
   padding-left: 20px;
@@ -729,7 +724,7 @@ blockquote {
   list-style-type: decimal;
 }
 
-.site-article ul:not(.entry-list):not(.contact-list) > li,
+.site-article ul:not(.entry-list):not(.contact-list):not(.guestbook-list) > li,
 .site-article ol > li {
   padding-left: 6px;
 }
@@ -1094,6 +1089,65 @@ blockquote {
   font-family: var(--serif), Georgia, serif;
   font-style: italic;
   margin: 0 !important;
+}
+
+/* --- Guestbook entries (exact shud.in/guestbook style) -------------------- */
+
+.guestbook-empty {
+  margin-top: 0 !important;
+  color: var(--r-300);
+  font-family: var(--serif), Georgia, serif;
+  font-style: italic;
+}
+
+.guestbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guestbook-item .guestbook-message {
+  margin: 0 !important;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--r-600);
+}
+
+.guestbook-item .guestbook-meta {
+  margin: 0 !important;
+  color: var(--r-300);
+  font-family: var(--serif), Georgia, serif;
+  font-style: italic;
+}
+
+.guestbook-date {
+  font-family: var(--sans), system-ui, sans-serif;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.guestbook-remove {
+  margin-left: 10px;
+  padding: 0;
+  font-family: var(--serif), Georgia, serif;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--r-200);
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.guestbook-item:hover .guestbook-remove,
+.guestbook-remove:focus-visible {
+  opacity: 1;
+}
+
+.guestbook-remove:hover {
+  color: var(--r-600);
 }
 
 /* --- Quiet koi pond easter egg (press 'w') -------------------------------- */

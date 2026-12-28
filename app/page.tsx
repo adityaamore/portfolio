@@ -31,12 +31,16 @@ export default function Home() {
           projects
         </TransitionLink>
         ,{' '}
-        <TransitionLink className="prose-link" href="/credentials/">
-          credentials
+        <TransitionLink className="prose-link" href="/timeline/">
+          timeline
         </TransitionLink>
         , or reach out via{' '}
         <TransitionLink className="prose-link" href="/contact/">
           contact
+        </TransitionLink>
+        ,{' '}
+        <TransitionLink className="prose-link" href="/guestbook/">
+          guestbook
         </TransitionLink>
         ,{' '}
         <a
