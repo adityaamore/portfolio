@@ -30,7 +30,7 @@ export const about = {
 } as const;
 
 export const skillGroups = [
-  { label: 'Languages', items: ['Java (Core Java & DSA)', 'TypeScript', 'JavaScript', 'SQL', 'C++'] },
+  { label: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'SQL', 'C++'] },
   { label: 'Frameworks & Libraries', items: ['React', 'Vite', 'Tailwind CSS', 'Spring Boot', 'Next.js', 'Node.js'] },
   { label: 'Tools & Workflows', items: ['Git', 'GitHub', 'GitHub CLI', 'IntelliJ IDEA', 'Claude Code', 'Antigravity', 'MCP servers'] },
   { label: 'Areas of interest', items: ['Backend & Full-Stack Engineering', 'DSA', 'AI-assisted development / MCP', 'Cybersecurity fundamentals'] },

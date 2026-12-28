@@ -10,7 +10,7 @@ const brand = (icon: SimpleIcon, color = `#${icon.hex}`): Logo => ({ path: icon.
 
 // Some brand colors are too pale for the off-white page, so they are deepened here.
 const logos: Record<string, Logo> = {
-  'Java (Core Java & DSA)': brand(siOpenjdk, '#e76f00'),
+  Java: brand(siOpenjdk, '#e76f00'),
   TypeScript: brand(siTypescript),
   JavaScript: brand(siJavascript, '#d4a900'),
   SQL: brand(siPostgresql, '#336791'),
@@ -44,7 +44,7 @@ export default function StackList({ items }: { items: readonly string[] }) {
         return (
           <span className="stack-item" key={item}>
             {logo ? (
-              <svg className="stack-logo" width="18" height="18" viewBox="0 0 24 24" fill={logo.color} aria-hidden="true">
+              <svg className="stack-logo" width="16" height="16" viewBox="0 0 24 24" fill={logo.color} aria-hidden="true">
                 <path d={logo.path} />
               </svg>
             ) : (
